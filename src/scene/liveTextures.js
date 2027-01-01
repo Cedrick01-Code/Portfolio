@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 
 const screens = [];
+let lastUpdate = -1;
 export function createLiveTexture(title, accent = '#00f0ff', subtitle = 'WORLD ONLINE') {
   const canvas = document.createElement('canvas');
-  canvas.width = 768; canvas.height = 432;
+  canvas.width = 512; canvas.height = 288;
   const ctx = canvas.getContext('2d');
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -14,6 +15,7 @@ export function createLiveTexture(title, accent = '#00f0ff', subtitle = 'WORLD O
 }
 function draw(s, time) {
   const { ctx:c } = s;
+  c.setTransform(2/3,0,0,2/3,0,0);
   c.fillStyle = '#07111d'; c.fillRect(0,0,768,432);
   c.fillStyle = s.accent; c.fillRect(0,0,768,5);
   c.font = '600 18px monospace'; c.fillStyle = '#7f9bad'; c.fillText('NSG // TECH HOUSE', 34, 42);
@@ -33,6 +35,8 @@ function draw(s, time) {
   s.texture.needsUpdate = true;
 }
 export function updateLiveTextures(time) {
+  if(lastUpdate >= 0 && time-lastUpdate < .15) return;
+  lastUpdate = time;
   for (const screen of screens) draw(screen, time);
 }
 export function disposeLiveTextures() {
