@@ -126,7 +126,7 @@ function createAvatar(){
  }
  // Ears, neck shirt collar, watch and discreet studio ID pin.
  for(const s of [-1,1]){
-  const collar=add(new THREE.BufferGeometry(),shirt,0,0,0);collar.setAttribute('position',new THREE.Float32BufferAttribute([s*.12,2.16,.19,0,2.03,.25,s*.025,2.12,.25],3));collar.setIndex([0,1,2]);collar.computeVertexNormals();
+  const collar=add(new THREE.BufferGeometry(),shirt,0,0,0);collar.geometry.setAttribute('position',new THREE.Float32BufferAttribute([s*.12,2.16,.19,0,2.03,.25,s*.025,2.12,.25],3));collar.geometry.setIndex([0,1,2]);collar.geometry.computeVertexNormals();
  }
  const watch=add(new THREE.TorusGeometry(.065,.012,8,20),accent,-.32,1.25,0);watch.rotation.x=Math.PI/2;
  const pin=ball(accent,.24,1.91,.23,.025,.025,.012);
