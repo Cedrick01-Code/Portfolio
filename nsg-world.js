@@ -25,8 +25,9 @@ function makeDoor(x,z,side,roomName){
  const door={x,z,side,roomName,group,leaves,open:false,target:0,progress:0};doors.push(door);return door;
 }
 function makeRoom(x,z,label,color=0x25cfff){
- const glass=new THREE.MeshPhysicalMaterial({color:0x0b5271,roughness:.16,metalness:.35,transparent:true,opacity:.22,side:THREE.DoubleSide});
- box(12,.35,12,mat(0x0a1c2a,.38,.45),x,-.2,z);
+ const wallPalette={'COMMAND CENTER':0x263b5d,'ENGINEERING LAB':0x35403b,'INNOVATION GALLERY':0x494052,'VISION ROOM':0x33315e,'CONNECTION HUB':0x573b3a}[label]||0x283746;
+ const glass=new THREE.MeshPhysicalMaterial({color:wallPalette,roughness:.22,metalness:.42,transparent:true,opacity:.32,side:THREE.DoubleSide});
+ box(12,.35,12,mat(wallPalette,.48,.38),x,-.2,z);
  const inward={ 'COMMAND CENTER':['north','south','east','west'],'ENGINEERING LAB':['east'],'INNOVATION GALLERY':['west'],'VISION ROOM':['south'],'CONNECTION HUB':['north'] }[label]||[];
  const sides=[['north',z-6],['south',z+6],['west',x-6],['east',x+6]];
  for(const [side,edge] of sides){
