@@ -25,9 +25,11 @@ function makeDoor(x,z,side,roomName){
 function makeRoom(x,z,label,color=0x25cfff){
  const glass=new THREE.MeshPhysicalMaterial({color:0x0b5271,roughness:.16,metalness:.35,transparent:true,opacity:.22,side:THREE.DoubleSide});
  box(12,.35,12,mat(0x0a1c2a,.38,.45),x,-.2,z);
+ const inward={ 'COMMAND CENTER':['north','south','east','west'],'ENGINEERING LAB':['east'],'INNOVATION GALLERY':['west'],'VISION ROOM':['south'],'CONNECTION HUB':['north'] }[label]||[];
  const sides=[['north',z-6],['south',z+6],['west',x-6],['east',x+6]];
  for(const [side,edge] of sides){
   const alongX=side==='north'||side==='south';const wallY=2.5;
+  if(!inward.includes(side)){if(alongX)addSolid(12,5,.22,glass,x,wallY,edge);else addSolid(.22,5,12,glass,edge,wallY,z);continue}
   if(alongX){addSolid(4.7,5,.22,glass,x-3.65,wallY,edge);addSolid(4.7,5,.22,glass,x+3.65,wallY,edge);makeDoor(x,edge,side,label)}
   else{addSolid(.22,5,4.7,glass,edge,wallY,z-3.65);addSolid(.22,5,4.7,glass,edge,wallY,z+3.65);makeDoor(edge,z,side,label)}
  }
