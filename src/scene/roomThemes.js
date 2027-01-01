@@ -16,15 +16,10 @@ function emissive(color, intensity=1.2) {
 }
 export function applyRoomTheme(scene, roomKey, center, size=12) {
   const theme=ROOM_THEMES[roomKey], group=new THREE.Group(); group.name='NSG_THEME_'+roomKey; scene.add(group);
-  const wallMat=new THREE.MeshStandardMaterial({color:theme.wall,roughness:.82,metalness:.12,side:THREE.DoubleSide});
   const trim=emissive(theme.accent,.85);
-  const y=4.92, half=size/2-.18;
+  const half=size/2-.18;
   for(const side of ['north','south','east','west']){
     const horizontal=side==='north'||side==='south';
-    const wall=new THREE.Mesh(new THREE.BoxGeometry(horizontal?size-.35: .12,4.8,horizontal?.12:size-.35),wallMat);
-    wall.position.set(center[0],2.5,center[1]); 
-    if(horizontal) wall.position.z += side==='north'?-half:half; else wall.position.x += side==='west'?-half:half;
-    group.add(wall);
     const strip=new THREE.Mesh(new THREE.BoxGeometry(horizontal?size-.5:.045,.045,horizontal?.045:size-.5),trim);
     strip.position.set(center[0],.16,center[1]);
     if(horizontal)strip.position.z += side==='north'?-half:half;else strip.position.x += side==='west'?-half:half;
